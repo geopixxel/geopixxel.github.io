@@ -4,16 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GeoPixxel — Geospatial Analytics, Writing & Training</title>
-  <meta name="description" content="GeoPixxel: geospatial data analytics, remote sensing, machine learning, report and article writing, and GIS training & workshops.">
+  <meta name="description" content="GeoPixxel: Earth observation, geospatial AI, report and article writing, and GIS training & workshops.">
+  <meta property="og:title" content="GeoPixxel — Every pixel tells a story">
+  <meta property="og:description" content="Geospatial analytics, remote sensing, GeoAI, writing and training.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="nav">
+  <header class="nav" id="top">
     <div class="container nav-inner">
-      <a href="#" class="logo">◎ GeoPixxel</a>
+      <a href="#" class="logo"><span class="px"></span>Geo<b>Pixxel</b></a>
+      <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('open')">☰</button>
       <nav>
         <a href="#services">Services</a>
-        <a href="#expertise">Expertise</a>
+        <a href="#projects">Projects</a>
+        <a href="#map">Where</a>
         <a href="#team">Team</a>
         <a href="#publications">Publications</a>
         <a href="#contact" class="btn btn-small">Contact</a>
@@ -22,68 +29,86 @@
   </header>
 
   <section class="hero">
-    <div class="container">
-      <p class="eyebrow">Earth observation · Geospatial AI · Writing · Training</p>
-      <h1>Every pixel tells a story. We help you read it.</h1>
+    <canvas id="pixels" aria-hidden="true"></canvas>
+    <div class="container hero-inner">
+      <p class="eyebrow">Earth observation · GeoAI · Writing · Training</p>
+      <h1>Every pixel tells a story.<br><span class="grad">We help you read it.</span></h1>
       <p class="lead">GeoPixxel is a two-person team of Earth observation researchers. We turn satellite and spatial data into clear maps, sound analysis and well-written reports, and we teach others to do the same.</p>
       <div class="actions">
         <a href="#contact" class="btn">Discuss a project</a>
-        <a href="#services" class="btn btn-ghost">See services</a>
+        <a href="#projects" class="btn btn-ghost">See our work</a>
       </div>
       <ul class="stats">
-        <li><strong>10+</strong><span>peer-reviewed papers &amp; conference talks</span></li>
-        <li><strong>PhD</strong><span>in Geospatial Data Science (IIT Mandi)</span></li>
-        <li><strong>10+ yrs</strong><span>combined teaching experience</span></li>
+        <li><strong data-count="10">0</strong><span>publications &amp; conference talks</span></li>
+        <li><strong data-count="4">0</strong><span>countries in our work</span></li>
+        <li><strong data-count="10">0</strong><span>years teaching, combined</span></li>
       </ul>
     </div>
   </section>
 
   <section id="services" class="section">
     <div class="container">
+      <p class="kicker">01 — Services</p>
       <h2>What we do</h2>
       <div class="grid">
-        <article class="card">
-          <h3>Geospatial Data Analytics</h3>
-          <p>Land use / land cover mapping, change detection, forest fire and burn-severity mapping, susceptibility modelling, land surface temperature and air quality analysis.</p>
-        </article>
-        <article class="card">
-          <h3>Remote Sensing &amp; GeoAI</h3>
-          <p>Sentinel-1/2, Landsat and MODIS processing, SAR–optical fusion, machine learning and fine-tuning geospatial foundation models (e.g. Prithvi).</p>
-        </article>
-        <article class="card">
-          <h3>Dashboards &amp; Web Platforms</h3>
-          <p>Interactive maps, monitoring dashboards and data pipelines in Python, Julia and Google Earth Engine.</p>
-        </article>
-        <article class="card">
-          <h3>Report Writing</h3>
-          <p>Technical and project reports, baseline and impact studies — evidence-based, clearly structured and well illustrated.</p>
-        </article>
-        <article class="card">
-          <h3>Article &amp; Research Writing</h3>
-          <p>Research manuscripts, policy briefs, blogs and popular-science articles on environment, remote sensing and technology.</p>
-        </article>
-        <article class="card">
-          <h3>Training &amp; Workshops</h3>
-          <p>Hands-on courses in GIS, Google Earth Engine, Python for remote sensing and machine learning, for students, NGOs and professionals.</p>
-        </article>
+        <article class="card reveal"><div class="ico">🛰️</div><h3>Geospatial Data Analytics</h3><p>Land use / land cover mapping, change detection, fire and burn-severity mapping, susceptibility modelling, land surface temperature and air quality.</p></article>
+        <article class="card reveal"><div class="ico">🧠</div><h3>Remote Sensing &amp; GeoAI</h3><p>Sentinel, Landsat and MODIS processing, SAR–optical fusion, machine learning and fine-tuning geospatial foundation models.</p></article>
+        <article class="card reveal"><div class="ico">📊</div><h3>Dashboards &amp; Platforms</h3><p>Interactive maps, monitoring dashboards and data pipelines in Python, Julia and Google Earth Engine.</p></article>
+        <article class="card reveal"><div class="ico">📝</div><h3>Report Writing</h3><p>Technical and project reports, baseline and impact studies: evidence-based, clearly structured and well illustrated.</p></article>
+        <article class="card reveal"><div class="ico">✍️</div><h3>Article &amp; Research Writing</h3><p>Manuscripts, policy briefs, blogs and popular-science articles on environment, remote sensing and technology.</p></article>
+        <article class="card reveal"><div class="ico">🎓</div><h3>Training &amp; Workshops</h3><p>Hands-on courses in GIS, Earth Engine, Python for remote sensing and machine learning, online or in person.</p></article>
       </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section alt">
+    <div class="container">
+      <p class="kicker">02 — Selected work</p>
+      <h2>Projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="chip active" data-f="all">All</button>
+        <button class="chip" data-f="fire">Wildfire</button>
+        <button class="chip" data-f="lulc">Land cover</button>
+        <button class="chip" data-f="ocean">Ocean &amp; coast</button>
+        <button class="chip" data-f="ai">GeoAI</button>
+        <button class="chip" data-f="platform">Platforms</button>
+      </div>
+      <div class="grid projects">
+        <article class="proj reveal" data-tags="fire ai"><div class="thumb t-fire"></div><div class="pbody"><span class="tag">Mizoram, India</span><h3>Forest fire susceptibility mapping</h3><p>Machine-learning susceptibility model for an Indo-Burma biodiversity hotspot using climatic, topographic and human factors.</p></div></article>
+        <article class="proj reveal" data-tags="fire"><div class="thumb t-burn"></div><div class="pbody"><span class="tag">Sentinel-2</span><h3>Burn severity &amp; post-fire impact</h3><p>dNBR-based burn severity mapping and assessment of damage to forests and buildings.</p><a href="https://doi.org/10.1016/j.rsase.2024.101279" target="_blank" rel="noopener">Read paper →</a></div></article>
+        <article class="proj reveal" data-tags="lulc ai"><div class="thumb t-lulc"></div><div class="pbody"><span class="tag">SAR + optical</span><h3>Hybrid LULC &amp; air quality, Imphal Valley</h3><p>Fused Sentinel-1 and Sentinel-2 classification linking land-cover change to air quality trends.</p><a href="https://doi.org/10.1029/2023EA003176" target="_blank" rel="noopener">Read paper →</a></div></article>
+        <article class="proj reveal" data-tags="ai fire"><div class="thumb t-gfm"></div><div class="pbody"><span class="tag">IBM Research, Tokyo</span><h3>Geospatial foundation models</h3><p>Fine-tuning and benchmarking foundation models for wildfire-scar segmentation in the Himalaya.</p></div></article>
+        <article class="proj reveal" data-tags="ocean ai"><div class="thumb t-sea"></div><div class="pbody"><span class="tag">Azores, Portugal</span><h3>Seagrass &amp; macroalgae mapping</h3><p>Deep learning and the Prithvi foundation model to map coastal blue-carbon ecosystems.</p></div></article>
+        <article class="proj reveal" data-tags="ocean ai platform"><div class="thumb t-wave"></div><div class="pbody"><span class="tag">Julia</span><h3>Ocean internal wave classifier</h3><p>A high-performance Julia pipeline for binary classification of ocean internal waves in satellite imagery.</p></div></article>
+        <article class="proj reveal" data-tags="platform lulc"><div class="thumb t-vine"></div><div class="pbody"><span class="tag">Dash.jl</span><h3>Azores vineyard monitoring</h3><p>Agricultural monitoring dashboard bringing satellite indices to Azorean wine growers.</p></div></article>
+        <article class="proj reveal" data-tags="lulc"><div class="thumb t-lst"></div><div class="pbody"><span class="tag">Google Earth Engine</span><h3>Conflict impacts on temperature &amp; air</h3><p>Long- and short-term analysis of land surface temperature and air quality across Ukraine during the 2022 war.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="map" class="section">
+    <div class="container">
+      <p class="kicker">03 — Where</p>
+      <h2>Places we've studied &amp; worked</h2>
+      <p class="lead">From the Himalaya to the mid-Atlantic. Click a marker to learn more.</p>
+      <div id="leaflet" class="mapbox"></div>
     </div>
   </section>
 
   <section id="expertise" class="section alt">
     <div class="container">
+      <p class="kicker">04 — Toolkit</p>
       <h2>Tools &amp; expertise</h2>
-      <div class="tags">
-        <span>QGIS</span><span>ArcGIS Pro</span><span>ENVI</span><span>Google Earth Engine</span>
-        <span>Python</span><span>Julia</span><span>R</span><span>JavaScript</span>
-        <span>Rasterio</span><span>scikit-learn</span><span>Deep learning</span><span>Geospatial foundation models</span>
-        <span>Sentinel-1 / 2</span><span>Landsat</span><span>MODIS</span><span>SAR processing</span>
-        <span>Random Forest · SVM</span><span>Geostatistics</span><span>Time-series analysis</span><span>Dash.jl · Genie</span>
+      <div class="tool-groups">
+        <div><h4>GIS &amp; Remote Sensing</h4><div class="tags"><span>QGIS</span><span>ArcGIS Pro</span><span>ENVI</span><span>Google Earth Engine</span><span>SAR processing</span><span>OBIA</span></div></div>
+        <div><h4>Data</h4><div class="tags"><span>Sentinel-1/2</span><span>Landsat 4–9</span><span>MODIS</span><span>Geostatistics</span><span>Time series</span></div></div>
+        <div><h4>Programming</h4><div class="tags"><span>Python</span><span>Julia</span><span>R</span><span>JavaScript</span><span>Rasterio</span><span>Dash.jl · Genie</span></div></div>
+        <div><h4>Machine learning</h4><div class="tags"><span>Random Forest</span><span>SVM</span><span>Deep learning</span><span>Prithvi / foundation models</span><span>scikit-learn</span></div></div>
       </div>
       <h3 class="sub">How we work</h3>
       <ol class="steps">
         <li><strong>Understand</strong><span>A short call to learn your question, data and deadline.</span></li>
-        <li><strong>Propose</strong><span>A clear scope, timeline and quote — no surprises.</span></li>
+        <li><strong>Propose</strong><span>A clear scope, timeline and quote, with no surprises.</span></li>
         <li><strong>Deliver</strong><span>Analysis, maps or writing, with regular check-ins.</span></li>
         <li><strong>Support</strong><span>Revisions and handover so you can use the results confidently.</span></li>
       </ol>
@@ -92,27 +117,34 @@
 
   <section id="team" class="section">
     <div class="container">
-      <h2>Our team</h2>
+      <p class="kicker">05 — Team</p>
+      <h2>The people behind the pixels</h2>
       <div class="grid team">
-        <article class="card person">
+        <article class="card person reveal">
           <div class="avatar">PS</div>
           <h3>Dr. Priyanka Shukla</h3>
           <p class="role">Co-founder · Earth Observation &amp; GeoAI</p>
-          <p>PhD in Geospatial Data Science (IIT Mandi). Earth Observation Developer at the Atlantic International Research Centre, Azores, mapping seagrass and macroalgae. Former Visiting Research Scientist at IBM Research, Tokyo, working on geospatial foundation models. Expert in forest fire, burn-scar and land-cover mapping with machine learning.</p>
-          <p class="links">
-            <a href="https://www.linkedin.com/in/priyanka-geoinformatics" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://github.com/priyankashuklagithub" target="_blank" rel="noopener">GitHub</a>
-          </p>
+          <p>PhD in Geospatial Data Science (IIT Mandi). Earth Observation Developer at the Atlantic International Research Centre, Azores, mapping seagrass and macroalgae. Former Visiting Research Scientist at IBM Research, Tokyo, working on geospatial foundation models.</p>
+          <ul class="tl">
+            <li><b>2025–</b> EO Developer, AIR Centre, Azores</li>
+            <li><b>2024</b> Visiting Research Scientist, IBM Research Tokyo</li>
+            <li><b>2021–25</b> PhD, IIT Mandi</li>
+            <li><b>2014–18</b> Mathematics faculty &amp; founder of a tutoring centre</li>
+          </ul>
+          <p class="links"><a href="https://www.linkedin.com/in/priyanka-geoinformatics" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/priyankashuklagithub" target="_blank" rel="noopener">GitHub</a></p>
         </article>
-        <article class="card person">
+        <article class="card person reveal">
           <div class="avatar">AS</div>
           <h3>Arun Kumar Shukla</h3>
           <p class="role">Co-founder · Data Science &amp; Platforms</p>
-          <p>Data Science Developer at the Atlantic International Research Centre, Azores, building Julia-based Earth observation pipelines, agricultural monitoring dashboards and web platforms. Master's in Mathematics &amp; Computer Science, with research in forest fire susceptibility and land surface temperature, and years of experience teaching mathematics.</p>
-          <p class="links">
-            <a href="https://orcid.org/0009-0001-5812-1660" target="_blank" rel="noopener">ORCID</a>
-            <a href="https://scholar.google.com/citations?user=MNcv-jYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-          </p>
+          <p>Data Science Developer at the Atlantic International Research Centre, Azores, building Julia-based Earth observation pipelines, monitoring dashboards and web platforms. Master's in Mathematics &amp; Computer Science, with research in forest fire and land surface temperature.</p>
+          <ul class="tl">
+            <li><b>2025–</b> Data Science Developer, AIR Centre, Azores</li>
+            <li><b>2026</b> Speaker, Julia EO Global Workshop</li>
+            <li><b>Before</b> Independent Researcher, IIT Mandi</li>
+            <li><b>Earlier</b> Mathematics &amp; science educator</li>
+          </ul>
+          <p class="links"><a href="https://orcid.org/0009-0001-5812-1660" target="_blank" rel="noopener">ORCID</a><a href="https://scholar.google.com/citations?user=MNcv-jYAAAAJ" target="_blank" rel="noopener">Google Scholar</a></p>
         </article>
       </div>
     </div>
@@ -120,28 +152,41 @@
 
   <section id="publications" class="section alt">
     <div class="container">
+      <p class="kicker">06 — Research</p>
       <h2>Selected publications</h2>
       <ul class="pubs">
-        <li>Gupta, P., Shukla, A.K., Shukla, D.P. (2025). Machine learning-based forest fire susceptibility mapping of Southern Mizoram, a part of Indo-Burma Biodiversity Hotspot. <em>Environmental Science and Pollution Research</em>.</li>
-        <li>Gupta, P., Shukla, A.K., Shukla, D.P. (2024). Sentinel 2 based burn severity mapping and assessing post-fire impacts on forests and buildings in Mizoram. <em>Remote Sensing Applications: Society and Environment</em>. <a href="https://doi.org/10.1016/j.rsase.2024.101279" target="_blank" rel="noopener">DOI</a></li>
-        <li>Gupta, P., Shukla, A.K., Shukla, D.P. (2024). ML-based hybrid SAR and optical image LULC mapping and change analysis with variations in the air quality of the Imphal Valley. <em>Earth and Space Science</em>. <a href="https://doi.org/10.1029/2023EA003176" target="_blank" rel="noopener">DOI</a></li>
-        <li>Gupta, P., Shukla, D.P. (2024). Implications of Russia–Ukraine war on land surface temperature and air quality. <em>Environmental Science and Pollution Research</em>.</li>
-        <li>Gupta, P., Shukla, D.P., Klampt, S., Kimura, D. (2025). Fine-tuning Geospatial Foundation Model for Wildfire Scars in Himalayan Region. <em>IEEE IGARSS 2025</em>, Brisbane.</li>
+        <li class="reveal"><span class="yr">2025</span><div>Machine learning-based forest fire susceptibility mapping of Southern Mizoram, a part of Indo-Burma Biodiversity Hotspot. <em>Environmental Science and Pollution Research</em>.</div></li>
+        <li class="reveal"><span class="yr">2025</span><div>Fine-tuning Geospatial Foundation Model for Wildfire Scars in Himalayan Region. <em>IEEE IGARSS 2025</em>, Brisbane.</div></li>
+        <li class="reveal"><span class="yr">2024</span><div>Sentinel 2 based burn severity mapping and assessing post-fire impacts on forests and buildings in Mizoram. <em>Remote Sensing Applications: Society and Environment</em>. <a href="https://doi.org/10.1016/j.rsase.2024.101279" target="_blank" rel="noopener">DOI</a></div></li>
+        <li class="reveal"><span class="yr">2024</span><div>ML-based hybrid SAR and optical image LULC mapping and change analysis with variations in the air quality of the Imphal Valley. <em>Earth and Space Science</em>. <a href="https://doi.org/10.1029/2023EA003176" target="_blank" rel="noopener">DOI</a></div></li>
+        <li class="reveal"><span class="yr">2024</span><div>Implications of Russia–Ukraine war on land surface temperature and air quality. <em>Environmental Science and Pollution Research</em>.</div></li>
       </ul>
     </div>
   </section>
 
   <section id="contact" class="section">
-    <div class="container contact">
-      <h2>Let's work together</h2>
-      <p class="lead">We take on freelance and part-time projects, writing assignments, training and workshops. Tell us what you need and we'll reply within two working days.</p>
-      <a class="btn" href="mailto:geopixxel@gmail.com">geopixxel@gmail.com</a>
+    <div class="container contact-wrap">
+      <div>
+        <p class="kicker">07 — Contact</p>
+        <h2>Let's work together</h2>
+        <p class="lead">Freelance and part-time projects, writing assignments, training and workshops. Tell us what you need and we'll reply within two working days.</p>
+        <p><a href="mailto:geopixxel@gmail.com">geopixxel@gmail.com</a></p>
+      </div>
+      <form class="form" onsubmit="return sendMail(event)">
+        <input name="name" placeholder="Your name" required>
+        <input name="org" placeholder="Organisation (optional)">
+        <select name="topic"><option>Geospatial analysis</option><option>Report / article writing</option><option>Training / workshop</option><option>Something else</option></select>
+        <textarea name="msg" rows="5" placeholder="Tell us about your project" required></textarea>
+        <button class="btn" type="submit">Send message</button>
+      </form>
     </div>
   </section>
 
   <footer>
-    <div class="container">© <span id="year"></span> GeoPixxel</div>
+    <div class="container">© <span id="year"></span> GeoPixxel · Every pixel tells a story</div>
   </footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
